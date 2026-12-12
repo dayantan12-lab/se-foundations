@@ -37,5 +37,4 @@ other = BankAccount("bob", 50)
 # print(str(dayan))
 # print(dayan)
 # print(vars(BankAccount))
-accounts = [dayan, other]
-print(other)
+# accounts = [dayan, other]
