@@ -1,4 +1,6 @@
 class BankAccount:
+    bank_name = "DBS"
+
     def __init__(self, owner, balance):
         self.owner = owner
         self.balance = balance
@@ -22,17 +24,18 @@ class BankAccount:
                 f"Successfully deposited ${amount}. Current balance: ${self.balance}")
 
     def __repr__(self):
-        return f"BankAccount({self.owner}, {self.balance})"
+        return f"BankAccount(owner={self.owner!r}, balance={self.balance!r})"
 
     def __str__(self):
-        return f"{self.owner}, {self.balance}"
-    Bank_Name = "DBS"
+        return f"{self.owner.title()}'s {self.bank_name} account has ${self.balance}"
 
 
-dayan = BankAccount("Dayan", 10000)
-other = BankAccount("Bob", 50)
+dayan = BankAccount("dayan", 10000)
+other = BankAccount("bob", 50)
 # print(repr(dayan))
 # print(BankAccount.__repr__(dayan))
 # print(str(dayan))
 # print(dayan)
-print(vars(BankAccount))
+# print(vars(BankAccount))
+accounts = [dayan, other]
+print(other)
