@@ -3,7 +3,11 @@ class BankAccount:
 
     def __init__(self, owner, balance):
         self.owner = owner
-        self.balance = balance
+        self._balance = balance
+
+    @property
+    def balance(self):
+        return self._balance
 
     def withdraw(self, amount):
         if amount <= 0:
@@ -12,16 +16,17 @@ class BankAccount:
             raise ValueError(
                 f"Insufficient funds! balance:{self.balance} tried:{amount}")
         else:
-            self.balance -= amount
-            print(f" ${amount} successfully withdrawn! Balance: {self.balance}")
+            self._balance -= amount
+            print(
+                f"${amount} successfully withdrawn! Current Balance: {self.balance}")
 
     def deposit(self, amount):
         if amount <= 0:
             raise ValueError("Invalid input! Please input a correct amount")
         else:
-            self.balance += amount
+            self._balance += amount
             print(
-                f"Successfully deposited ${amount}. Current balance: ${self.balance}")
+                f"Successfully deposited ${amount}. Current Balance: ${self.balance}")
 
     def __repr__(self):
         return f"BankAccount(owner={self.owner!r}, balance={self.balance!r})"
@@ -38,3 +43,10 @@ other = BankAccount("bob", 50)
 # print(dayan)
 # print(vars(BankAccount))
 # accounts = [dayan, other]
+
+
+print(dayan.balance)
+# dayan.balance = 5
+dayan.deposit(500)
+dayan.withdraw(500)
+print(dayan)
