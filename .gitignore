@@ -3,3 +3,6 @@ __pycache__/
 .env
 .venv/2 
 .vscode/ 
+
+# Day 5: data files the demo generates
+day5_io/*.json
