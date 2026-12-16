@@ -1,0 +1,18 @@
+## Skeleton
+
+- [ ] 1. Expense dataclass: id, title, cost (int cents), category, date
+- [ ] 2. Tracker with one list + add() → 3 expenses get ids 1, 2, 3
+- [ ] 3. save() and load() → same expenses after a restart
+- [ ] 4. Smallest command line: add and list
+
+## Must-have features
+
+- [ ] 5. delete by id → friendly message if the id doesn't exist
+- [ ] 6. filter by month / category → returns a new list
+- [ ] 7. Monthly total → filter, then add up
+- [ ] 8. Handle bad input: negative cost, bad date, unknown category
+- [ ] 9. README, merge, push
+
+## Parking lot (not today)
+
+- Budget limits, CSV export
