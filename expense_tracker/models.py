@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 import datetime
 
+
 @dataclass
 class Expense:
     title: str
@@ -9,8 +10,13 @@ class Expense:
     date: datetime.date
     id: int
 
+    def __str__(self):
+        return f"{self.id}, {self.date}, {self.category}, {self.title}, ${(self.cost_cents / 100):.2f}"
+
+
 class CorruptFileError(Exception):
     pass
+
 
 if __name__ == "__main__":
     coffee_1 = Expense("Coffee", 450, "food", datetime.date(2026, 7, 19), 1)

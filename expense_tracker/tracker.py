@@ -39,7 +39,7 @@ class ExpenseTracker:
         except FileNotFoundError:
             self.all_expenses = []
         except json.decoder.JSONDecodeError as err:
-                raise CorruptFileError(f"{path} is corrupt") from err
+            raise CorruptFileError(f"{path} is corrupt") from err
 
 
 if __name__ == "__main__":

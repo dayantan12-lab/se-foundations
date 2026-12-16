@@ -40,3 +40,10 @@ This is for exception handling and what should be the usual SOP(?)
 
 Another thing is:
 Rule on whether to include json into .gitignore: commit what's needed to build the thing(requirements.txt, code), and ignore what running it produces.
+
+## Day 6 - Building my first project; A CLI expense tracker
+
+Concerning def add() of ExpenseTracker: --> the evolution of my code and how i made it less repetitive
+        # 1) change it to work out next id first then append  because if you add another field you would have to change more
+        # 2) changed it so that max has a default value of 0 when list is empty. max still iterates over it but cant give any value and that's when
+        # default value kicks in and returns that. 
