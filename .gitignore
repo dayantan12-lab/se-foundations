@@ -6,3 +6,6 @@ __pycache__/
 
 # Day 5: data files the demo generates
 day5_io/*.json
+
+# Day 6: Json files for project 1
+expense_tracker/*.json
