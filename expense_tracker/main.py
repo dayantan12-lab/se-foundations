@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import tracker 
+import datetime
 
 # --- rules ---
 # create the main parser
@@ -10,9 +11,17 @@ parser = argparse.ArgumentParser()
 subparsers = parser.add_subparsers(dest="action", required=True)
 # add a "list" command
 subparsers.add_parser("list")
+# add a "add" command 
+add_subparser = subparsers.add_parser("add")
+# add arguments to the add action/subparser
+add_subparser.add_argument("title")
+add_subparser.add_argument("cost", type=int)
+add_subparser.add_argument("type")
+add_subparser.add_argument("--date", default=datetime.date.today())
 # --- read what was typed ---
 # parse the args
 args = parser.parse_args()
+print(args)
 
 # --- do the work ---
 # build the path to the data file
@@ -23,5 +32,10 @@ my_tracker.load(data_file)
 
 # if the command is "list": print each expense on its own line
 if args.action == "list":
+    for expense in my_tracker.all_expenses:
+        print(expense)
+elif args.action =="add":
+    my_tracker.add(args.title, args.cost, args.type, args.date)
+    my_tracker.save(data_file)
     for expense in my_tracker.all_expenses:
         print(expense)
