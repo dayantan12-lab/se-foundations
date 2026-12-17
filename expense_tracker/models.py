@@ -18,6 +18,10 @@ class CorruptFileError(Exception):
     pass
 
 
+class IdNotFoundError(Exception):
+    pass
+
+
 if __name__ == "__main__":
     coffee_1 = Expense("Coffee", 450, "food", datetime.date(2026, 7, 19), 1)
     print(coffee_1.date)

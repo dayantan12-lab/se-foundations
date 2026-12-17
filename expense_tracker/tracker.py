@@ -1,6 +1,6 @@
 
 
-from models import Expense, CorruptFileError
+from models import Expense, CorruptFileError, IdNotFoundError
 import datetime
 from dataclasses import asdict
 import json
@@ -14,6 +14,14 @@ class ExpenseTracker:
         # default = 0 so the first expense gets id 1
         next_id = max((e.id for e in self.all_expenses), default=0) + 1
         self.all_expenses.append(Expense(title, cost_cents, category, date, next_id))
+
+    def delete(self, target_id: int) -> None:
+        for expense in self.all_expenses:
+            if expense.id == target_id:
+                self.all_expenses.remove(expense)
+                return
+        raise IdNotFoundError(f"{target_id} does not exist!")
+        
 
     def save(self, path: str | Path) -> None:
         # turn each expense into a dict

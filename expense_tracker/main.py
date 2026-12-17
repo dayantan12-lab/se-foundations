@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import tracker 
 import datetime
-
+import models
 # --- rules ---
 # create the main parser
 parser = argparse.ArgumentParser()
@@ -16,12 +16,15 @@ add_subparser = subparsers.add_parser("add")
 # add arguments to the add action/subparser
 add_subparser.add_argument("title")
 add_subparser.add_argument("cost", type=int)
-add_subparser.add_argument("type")
+add_subparser.add_argument("category")
 add_subparser.add_argument("--date", type= datetime.date.fromisoformat, default=datetime.date.today())
+#add a "delete" command
+delete_subparser = subparsers.add_parser("delete")
+delete_subparser.add_argument("target_id", type= int)
+
 # --- read what was typed ---
 # parse the args
 args = parser.parse_args()
-print(args)
 
 # --- do the work ---
 # build the path to the data file
@@ -35,7 +38,15 @@ if args.action == "list":
     for expense in my_tracker.all_expenses:
         print(expense)
 elif args.action =="add":
-    my_tracker.add(args.title, args.cost, args.type, args.date)
+    my_tracker.add(args.title, args.cost, args.category, args.date)
     my_tracker.save(data_file)
     for expense in my_tracker.all_expenses:
         print(expense)
+elif args.action == "delete":
+    try:
+        my_tracker.delete(args.target_id)
+    except models.IdNotFoundError as e:
+        print(e)
+    else:
+        print(f"Deleted Expense: {args.target_id} ")
+        my_tracker.save(data_file)

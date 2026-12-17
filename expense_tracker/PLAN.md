@@ -3,7 +3,7 @@
 - [DONE] 1. Expense dataclass: id, title, cost (int cents), category, date
 - [DONE] 2. Tracker with one list + add() → 3 expenses get ids 1, 2, 3
 - [DONE] 3. save() and load() → same expenses after a restart
-- [ ] 4. Smallest command line: add and list
+- [DONE] 4. Smallest command line: add and listn
 
 ## Must-have features
 
