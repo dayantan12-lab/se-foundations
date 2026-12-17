@@ -22,7 +22,6 @@ class ExpenseTracker:
                 return
         raise IdNotFoundError(f"{target_id} does not exist!")
         
-
     def save(self, path: str | Path) -> None:
         # turn each expense into a dict
         list_of_expenses_dict = [asdict(expense) for expense in self.all_expenses]
@@ -49,6 +48,13 @@ class ExpenseTracker:
         except json.decoder.JSONDecodeError as err:
             raise CorruptFileError(f"{path} is corrupt") from err
 
+    def filter(self, target_category: str | None, target_month: str | None) -> list[Expense]:
+        filtered_list = list(self.all_expenses)
+        if target_category is not None:
+            filtered_list = [e for e in filtered_list if e.category == target_category]           
+        if target_month is not None:
+            filtered_list = [e for e in filtered_list if e.date.isoformat()[0:7] == target_month]
+        return filtered_list
 
 if __name__ == "__main__":
     # coffee_1 = Expense("Coffee", 450, "food", datetime.date(2026, 7, 19), 1)

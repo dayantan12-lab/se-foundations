@@ -47,3 +47,18 @@ Concerning def add() of ExpenseTracker: --> the evolution of my code and how i m
         # 1) change it to work out next id first then append  because if you add another field you would have to change more
         # 2) changed it so that max has a default value of 0 when list is empty. max still iterates over it but cant give any value and that's when
         # default value kicks in and returns that. 
+
+## Day 7 - Building Project 1 - CLI expense tracker(Completed tasks 4-6 of PLAN.MD, major learning point was in filter() method)
+
+Learnt basic argparse library and the differences between ArgumentParser(), add_subparsers as well as how to add arguments that are positional/required and optional, as well as type= which tells it what the value should be cause all of it is taken in as string through argparse. 
+So argumentparser is like a form that contains the different sections, it splits up the CLI command into different sections and separates it into different sections. parse_args() then allows you to access the different values in the different sections.
+
+Note on how type= works, it isn't "the type i want" but "What should i call with the text?" Argparse puts the typed text in the brackets for you.
+so type=datetime.fromisoformat without brackets cause if with brackets it will call the method straightaway  and with no text it will crash.
+
+Rule of thumb: raise where you notice the problem, and catch where you can do something about it.
+
+For tracker.py filter() method:
+Learning Point - handling the arguments being None in the tracker.py rather than main.py so that main.py can write a simple code of just 1 loop 
+and in the filter() method only n if branches are required for n parameters, you start of with a list copy of the current list(so that the orginal list isn't changed) and then you narrow from there using the if branches. 
+
