@@ -17,7 +17,7 @@ add_subparser = subparsers.add_parser("add")
 add_subparser.add_argument("title")
 add_subparser.add_argument("cost", type=int)
 add_subparser.add_argument("type")
-add_subparser.add_argument("--date", default=datetime.date.today())
+add_subparser.add_argument("--date", type= datetime.date.fromisoformat, default=datetime.date.today())
 # --- read what was typed ---
 # parse the args
 args = parser.parse_args()
