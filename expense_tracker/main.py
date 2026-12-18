@@ -4,6 +4,7 @@ from pathlib import Path
 import tracker 
 import datetime
 import models
+import sys
 #add a parse_month function to check for valid month input
 def parse_month(month: str) -> str:
     date = datetime.datetime.strptime(month, "%Y-%m")
@@ -56,8 +57,11 @@ args = parser.parse_args()
 data_file = Path(__file__).parent / "expenses_1.json"
 # create a tracker and load the file
 my_tracker = tracker.ExpenseTracker()
-my_tracker.load(data_file)
-
+try:
+    my_tracker.load(data_file)
+except models.CorruptFileError as err:
+    print(err,"fix or delete it!")
+    sys.exit(1)
 
 
 # if the command is "list": print each expense on its own line
