@@ -9,6 +9,14 @@ def parse_month(month: str) -> str:
     date = datetime.datetime.strptime(month, "%Y-%m")
     formatted_date = date.strftime("%Y-%m")
     return formatted_date
+
+#add a positive_cents function to check for valid cost input
+def positive_cents(cost: str) -> int:
+    if int(cost) <= 0:
+        raise argparse.ArgumentTypeError("Input should be positive!")
+    else:
+        return int(cost)
+
 # --- rules ---
 # create the main parser
 parser = argparse.ArgumentParser()
@@ -26,7 +34,7 @@ list_subparser.add_argument("--month", type=parse_month, default= None)
 add_subparser = subparsers.add_parser("add")
 # add arguments to the add action/subparser
 add_subparser.add_argument("title")
-add_subparser.add_argument("cost", type=int)
+add_subparser.add_argument("cost", type=positive_cents)
 add_subparser.add_argument("category")
 add_subparser.add_argument("--date", type= datetime.date.fromisoformat, default=datetime.date.today())
 
