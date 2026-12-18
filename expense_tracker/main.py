@@ -5,7 +5,7 @@ import tracker
 import datetime
 import models
 import sys
-#add a parse_month function to check for valid month input
+#add a parse_month function to check for valid month input\
 def parse_month(month: str) -> str:
     date = datetime.datetime.strptime(month, "%Y-%m")
     formatted_date = date.strftime("%Y-%m")
@@ -17,6 +17,10 @@ def positive_cents(cost: str) -> int:
         raise argparse.ArgumentTypeError("Input should be positive!")
     else:
         return int(cost)
+#add a category_checker function to check for valid category input
+CATEGORIES = ['food','fun','transport','others','clothes','health']
+def normalise_category(category: str) -> str:
+    return category.lower()
 
 # --- rules ---
 # create the main parser
@@ -27,7 +31,7 @@ subparsers = parser.add_subparsers(dest="action", required=True)
 # add a "list" command
 list_subparser = subparsers.add_parser("list")
 # add arguments to "list" command
-list_subparser.add_argument("--category", default= None)
+list_subparser.add_argument("--category", type=normalise_category, choices= ['food','fun','transport','others','clothes','health'] ,default= None)
 list_subparser.add_argument("--month", type=parse_month, default= None)
 
 
@@ -36,7 +40,7 @@ add_subparser = subparsers.add_parser("add")
 # add arguments to the add action/subparser
 add_subparser.add_argument("title")
 add_subparser.add_argument("cost", type=positive_cents)
-add_subparser.add_argument("category")
+add_subparser.add_argument("category", type=normalise_category , choices= CATEGORIES)
 add_subparser.add_argument("--date", type= datetime.date.fromisoformat, default=datetime.date.today())
 
 #add a "delete" command
@@ -79,7 +83,7 @@ elif args.action == "delete":
     except models.IdNotFoundError as e:
         print(e)
     else:
-        print(f"Deleted Expense: {args.target_id} ")
         my_tracker.save(data_file)
+        print(f"Deleted Expense: {args.target_id} ")
 elif args.action == "total":
     print(f"Your total for {args.month} is ${(my_tracker.total(args.month) / 100):.2f}")
