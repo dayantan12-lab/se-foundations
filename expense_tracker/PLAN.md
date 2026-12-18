@@ -9,9 +9,9 @@
 
 - [DONE] 5. delete by id → friendly message if the id doesn't exist
 - [DONE] 6. filter by month / category → returns a new list
-- [ ] 7. Monthly total → filter, then add up
-- [ ] 8. Handle bad input: negative cost, bad date, unknown category
-- [ ] 9. README, merge, push
+- [DONE] 7. Monthly total → filter, then add up
+- [DONE] 8. Handle bad input: negative cost, bad date, unknown category
+- [DONE] 9. README, merge, push
 
 ## Parking lot (not today)
 

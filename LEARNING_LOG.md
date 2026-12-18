@@ -62,3 +62,8 @@ For tracker.py filter() method:
 Learning Point - handling the arguments being None in the tracker.py rather than main.py so that main.py can write a simple code of just 1 loop 
 and in the filter() method only n if branches are required for n parameters, you start of with a list copy of the current list(so that the orginal list isn't changed) and then you narrow from there using the if branches. 
 
+## Day 8 - Finished building Project 1 
+
+One thing I learned today was that in git -d checks against a branch's upstream when it has one, not just against main. 
+Today I learnt how to deal with bad input, specifically using argparse. I learnt the choices keyword argument, as well as how to combine my own function checkers with the type= keyword argument of argpase. 
+I also learnt to let main.py handle the printing while tracker.py returns the arguments or raises errors that main.py should be the one handling. 
