@@ -4,6 +4,11 @@ from pathlib import Path
 import tracker 
 import datetime
 import models
+#add a parse_month function to check for valid month input
+def parse_month(month: str) -> str:
+    date = datetime.datetime.strptime(month, "%Y-%m")
+    formatted_date = date.strftime("%Y-%m")
+    return formatted_date
 # --- rules ---
 # create the main parser
 parser = argparse.ArgumentParser()
@@ -14,7 +19,7 @@ subparsers = parser.add_subparsers(dest="action", required=True)
 list_subparser = subparsers.add_parser("list")
 # add arguments to "list" command
 list_subparser.add_argument("--category", default= None)
-list_subparser.add_argument("--month", default= None)
+list_subparser.add_argument("--month", type=parse_month, default= None)
 
 
 # add a "add" command 
@@ -25,11 +30,14 @@ add_subparser.add_argument("cost", type=int)
 add_subparser.add_argument("category")
 add_subparser.add_argument("--date", type= datetime.date.fromisoformat, default=datetime.date.today())
 
-
 #add a "delete" command
 delete_subparser = subparsers.add_parser("delete")
 #add arguments to delete command
 delete_subparser.add_argument("target_id", type= int)
+
+#add a "total" command
+total_subparser = subparsers.add_parser("total")
+total_subparser.add_argument("month", type=parse_month)
 
 # --- read what was typed ---
 # parse the args
@@ -61,4 +69,5 @@ elif args.action == "delete":
     else:
         print(f"Deleted Expense: {args.target_id} ")
         my_tracker.save(data_file)
-
+elif args.action == "total":
+    print(f"Your total for {args.month} is ${(my_tracker.total(args.month) / 100):.2f}")

@@ -51,10 +51,17 @@ class ExpenseTracker:
     def filter(self, target_category: str | None, target_month: str | None) -> list[Expense]:
         filtered_list = list(self.all_expenses)
         if target_category is not None:
-            filtered_list = [e for e in filtered_list if e.category == target_category]           
+            filtered_list = [e for e in filtered_list if e.category == target_category]       
         if target_month is not None:
             filtered_list = [e for e in filtered_list if e.date.isoformat()[0:7] == target_month]
         return filtered_list
+
+    def total(self, month: str) -> int:
+        # Call filter method to get the filtered_list for that particular month
+        month_list = self.filter(None, month)
+        # Use sum function to find the total for that month and return it 
+        return sum(e.cost_cents for e in month_list)
+
 
 if __name__ == "__main__":
     # coffee_1 = Expense("Coffee", 450, "food", datetime.date(2026, 7, 19), 1)
@@ -75,3 +82,7 @@ if __name__ == "__main__":
     expense_tracker_3 = ExpenseTracker()
     expense_tracker_3.load("missing_file.json")
     print(expense_tracker_3.all_expenses)
+
+    #testing total method 
+    print(expense_tracker_2.total("2026-07"))
+
