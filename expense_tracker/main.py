@@ -17,10 +17,10 @@ def parse_month(month: str) -> str:
 
 # add a positive_cents function to check for valid cost input
 def positive_cents(cost: str) -> int:
-    if int(cost) <= 0:
+    cents = int(cost)
+    if cents <= 0:
         raise argparse.ArgumentTypeError("Input should be positive!")
-    else:
-        return int(cost)
+    return cents
 
 
 # add a normalise_category function to check for valid category input

@@ -25,27 +25,26 @@ class ExpenseTracker:
         raise IdNotFoundError(f"{target_id} does not exist!")
 
     def save(self, path: str | Path) -> None:
-        # turn each expense into a dict
+        # turn each expense into a dict so that it can be stored in json
         list_of_expenses_dict = [asdict(expense) for expense in self.all_expenses]
-        # change each dict's date into text
+        # change each dict's date into text because datetime.date cannot be stored as json and must be converted into string first
         for e in list_of_expenses_dict:
             e["date"] = e["date"].isoformat()
         with open(path, "w", encoding="utf-8") as f:
             json.dump(list_of_expenses_dict, f, indent=2)
 
     def load(self, path: str | Path) -> None:
-        # open the file to read this parses json into python
         try:
             with open(path, "r", encoding="utf-8") as f:
                 new_all_expenses = []
                 for expense_dict in json.load(f):
-                    # convert the date text back into datetime.date object
+                    # convert the date text back into datetime.date object since json stores it as str
                     expense_dict["date"] = datetime.date.fromisoformat(
                         expense_dict["date"]
                     )
-                    # convert the dictionary back into an Expense
+                    # convert the dictionary back into an Expense since that is how i store the expense data
                     new_all_expenses.append(Expense(**expense_dict))
-                # assign self.all_expenses to the loaded list
+                # assign self.all_expenses to the loaded list because if loading fails half way, the self.all_expenses isn't left half-filled
                 self.all_expenses = new_all_expenses
         except FileNotFoundError:
             self.all_expenses = []
@@ -65,9 +64,10 @@ class ExpenseTracker:
         return filtered_list
 
     def total(self, month: str) -> int:
-        # Call filter method to get the filtered_list for that particular month
+        """Return the total cost in cents for one month (format YYYY-MM)."""
+        # reuse filter so the month-matching logic lives in one place.
         month_list = self.filter(None, month)
-        # Use sum function to find the total for that month and return it
+        # Sum the costs to return the total cents for all expenses of that month
         return sum(e.cost_cents for e in month_list)
 
 
