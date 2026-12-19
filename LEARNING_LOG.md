@@ -199,3 +199,34 @@ def test_multiple_perimeters(side_length, expected_perimeter):
 #### assert
 - The `assert` statement tests a condition, as an aid to debugging. In pytest, it's how a test checks a result. pytest upgrades plain `assert` so a failure shows the actual values on both sides (e.g. `assert 24 == 25`).
  
+ #### Using fixtures together with parametrize
+- A test function asks for a fixture by **putting the fixture's name as a parameter**: `def test_x(filled_tracker):`. pytest sees the name, runs the fixture, and passes in what it returns.
+- This also works alongside parametrize: `def test_x(filled_tracker, target_category, target_month, expected_ids):`
+  - names listed in the `@pytest.mark.parametrize("...")` string → filled in from each row
+  - any other name → pytest looks for a fixture with that name
+- Each parametrize row holds the inputs **and** the expected result, e.g. `("health", None, [3])`.
+- Every row gets a fresh fixture, so the rows are independent.
+- An empty expected result (`[]`) is a valid test ("should return nothing"), but mix it with rows that expect something, or a function that always returns `[]` would pass.
+
+#### How I come up with test cases (checklist)
+A test checks a **promise**. First list what the function promises, then check each one.
+
+1. **Happy path**: normal input → the normal result
+2. **Edges**: vary the input using a checklist, not a guess:
+   - **lists:** size 0 / 1 / many; first / middle / last item; do the same action twice
+   - **numbers:** 0, negative, 1, very large, the boundary
+   - **strings:** empty `""`, different case (`"FOOD"`), extra spaces, wrong format
+   - **dates/months:** first/last day, a month with no data
+3. **Errors**: what bad input could arrive, and what should happen (`pytest.raises`)
+4. **Side effects**: what else changes, or should NOT change (e.g. filter must not change the original list)
+5. **History**: bugs I've already hit and design decisions I made on purpose
+
+Rules:
+- **One test per promise**, not one per category. Merge tests that check the same thing.
+- **One reason to fail** per test, and the **name says the promise** (`test_delete_missing_id_raises`).
+- **Arrange → Act → Assert.**
+- **Write the expected answer by hand** (`[2, 3]`), not computed with the same logic as the code.
+- **Test the promise, not the implementation** (e.g. "the id is not in [1, 2, 3]", not "the id is 4").
+- Only the line that should raise goes **inside** `with pytest.raises(...)`.
+- **Test each promise where it lives** (lowercasing is `normalise_category`'s job, not the tracker's).
+- Bugs hide at boundaries (empty, one, first, last), e.g. my Day 6 `max()` crash on an empty list.
