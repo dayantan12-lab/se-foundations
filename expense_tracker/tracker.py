@@ -1,16 +1,18 @@
-
-
-from models import Expense, CorruptFileError, IdNotFoundError
 import datetime
-from dataclasses import asdict
 import json
+from dataclasses import asdict
 from pathlib import Path
+
+from models import CorruptFileError, Expense, IdNotFoundError
+
 
 class ExpenseTracker:
     def __init__(self) -> None:
         self.all_expenses: list[Expense] = []
 
-    def add(self, title: str, cost_cents: int, category: str, date: datetime.date) -> None:
+    def add(
+        self, title: str, cost_cents: int, category: str, date: datetime.date
+    ) -> None:
         # default = 0 so the first expense gets id 1
         next_id = max((e.id for e in self.all_expenses), default=0) + 1
         self.all_expenses.append(Expense(title, cost_cents, category, date, next_id))
@@ -21,45 +23,51 @@ class ExpenseTracker:
                 self.all_expenses.remove(expense)
                 return
         raise IdNotFoundError(f"{target_id} does not exist!")
-        
+
     def save(self, path: str | Path) -> None:
         # turn each expense into a dict
         list_of_expenses_dict = [asdict(expense) for expense in self.all_expenses]
         # change each dict's date into text
         for e in list_of_expenses_dict:
-            e['date']= e['date'].isoformat()
+            e["date"] = e["date"].isoformat()
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(list_of_expenses_dict, f, indent =2)
+            json.dump(list_of_expenses_dict, f, indent=2)
 
     def load(self, path: str | Path) -> None:
         # open the file to read this parses json into python
         try:
             with open(path, "r", encoding="utf-8") as f:
-                new_all_expenses = [] 
+                new_all_expenses = []
                 for expense_dict in json.load(f):
-                    # convert the date text back into datetime.date object 
-                    expense_dict['date'] = datetime.date.fromisoformat(expense_dict['date'])
-                    # convert the dictionary back into an Expense 
+                    # convert the date text back into datetime.date object
+                    expense_dict["date"] = datetime.date.fromisoformat(
+                        expense_dict["date"]
+                    )
+                    # convert the dictionary back into an Expense
                     new_all_expenses.append(Expense(**expense_dict))
-                # assign self.all_expenses to the loaded list 
+                # assign self.all_expenses to the loaded list
                 self.all_expenses = new_all_expenses
         except FileNotFoundError:
             self.all_expenses = []
         except json.decoder.JSONDecodeError as err:
             raise CorruptFileError(f"{path} is corrupt") from err
 
-    def filter(self, target_category: str | None, target_month: str | None) -> list[Expense]:
+    def filter(
+        self, target_category: str | None, target_month: str | None
+    ) -> list[Expense]:
         filtered_list = list(self.all_expenses)
         if target_category is not None:
-            filtered_list = [e for e in filtered_list if e.category == target_category]       
+            filtered_list = [e for e in filtered_list if e.category == target_category]
         if target_month is not None:
-            filtered_list = [e for e in filtered_list if e.date.isoformat()[0:7] == target_month]
+            filtered_list = [
+                e for e in filtered_list if e.date.isoformat()[0:7] == target_month
+            ]
         return filtered_list
 
     def total(self, month: str) -> int:
         # Call filter method to get the filtered_list for that particular month
         month_list = self.filter(None, month)
-        # Use sum function to find the total for that month and return it 
+        # Use sum function to find the total for that month and return it
         return sum(e.cost_cents for e in month_list)
 
 
@@ -78,11 +86,10 @@ if __name__ == "__main__":
     expense_tracker_2.load(data_file)
     print(expense_tracker_1.all_expenses == expense_tracker_2.all_expenses)
 
-    #testing missing file
+    # testing missing file
     expense_tracker_3 = ExpenseTracker()
     expense_tracker_3.load("missing_file.json")
     print(expense_tracker_3.all_expenses)
 
-    #testing total method 
+    # testing total method
     print(expense_tracker_2.total("2026-07"))
-
