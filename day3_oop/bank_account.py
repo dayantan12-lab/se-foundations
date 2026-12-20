@@ -14,19 +14,18 @@ class BankAccount:
             raise ValueError("Please input a valid amount!")
         if amount > self.balance:
             raise ValueError(
-                f"Insufficient funds! balance:{self.balance} tried:{amount}")
+                f"Insufficient funds! balance:{self.balance} tried:{amount}"
+            )
         else:
             self._balance -= amount
-            print(
-                f"${amount} successfully withdrawn! Current Balance: {self.balance}")
+            print(f"${amount} successfully withdrawn! Current Balance: {self.balance}")
 
     def deposit(self, amount):
         if amount <= 0:
             raise ValueError("Invalid input! Please input a correct amount")
         else:
             self._balance += amount
-            print(
-                f"Successfully deposited ${amount}. Current Balance: ${self.balance}")
+            print(f"Successfully deposited ${amount}. Current Balance: ${self.balance}")
 
     def __repr__(self):
         return f"BankAccount(owner={self.owner!r}, balance={self.balance!r})"

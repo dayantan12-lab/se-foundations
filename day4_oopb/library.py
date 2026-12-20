@@ -46,8 +46,7 @@ class Library:
                     book.available = False
                     return f"Successfully borrowed {book.title}"
                 else:
-                    raise ValueError(
-                        f"Book with isbn: {isbn} is not available")
+                    raise ValueError(f"Book with isbn: {isbn} is not available")
         raise ValueError(f"No book with isbn: {isbn} in library")
 
 

@@ -1,5 +1,6 @@
 # Learning about class objects
 
+
 class Person:
     i = 12345
 

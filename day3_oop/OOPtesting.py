@@ -15,8 +15,8 @@ class Employee:  # instance as first argument
         return f"{self.first} {self.last}"
 
 
-emp_1 = Employee('Dayan', 'Tan', 5000)
-emp_2 = Employee('Test', 'User', 2000)
+emp_1 = Employee("Dayan", "Tan", 5000)
+emp_2 = Employee("Test", "User", 2000)
 
 # without innit method
 # emp_1.Email = "dayanpot@gmail.com"
@@ -27,9 +27,9 @@ print(emp_2.Email)
 # with innit method
 
 emp_1 = Employee("Dayan", "Tan", 5000)
-print(vars(emp_1))              # is raise_amount in here?
-print(emp_1.raise_amount)       # ...but this still works?
+print(vars(emp_1))  # is raise_amount in here?
+print(emp_1.raise_amount)  # ...but this still works?
 
 emp_1.raise_amount = 2.0
-print(vars(emp_1))              # what's new?
+print(vars(emp_1))  # what's new?
 print(vars(Employee)["raise_amount"])
