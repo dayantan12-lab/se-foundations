@@ -57,11 +57,20 @@ def test_delete_missing_id_raises(filled_tracker):
         filled_tracker.delete(99)
 
 
-@pytest.mark.xfail(reason="ids get reused after deleting the highest; fix pending")
 def test_delete_highest_then_add_does_not_reuse_id(filled_tracker):
     filled_tracker.delete(3)
     filled_tracker.add("Pizza", 580, "food", datetime.date(2026, 12, 15))
     assert filled_tracker.all_expenses[-1].id not in [1, 2, 3]
+
+
+def test_delete_highest_save_load_shouldnt_reuse_id(tmp_path, filled_tracker):
+    file = tmp_path / "expense_1.json"
+    filled_tracker.delete(3)
+    filled_tracker.save(file)
+    new_tracker = tracker.ExpenseTracker()
+    new_tracker.load(file)
+    new_tracker.add("Pizza", 580, "food", datetime.date(2026, 12, 15))
+    assert new_tracker.all_expenses[-1].id not in [1, 2, 3]
 
 
 @pytest.mark.parametrize(
@@ -167,3 +176,27 @@ def test_negative_and_zero_inputs(invalid_costs_ints):
 def test_with_non_int_strings(invalid_costs_non_ints):
     with pytest.raises(ValueError):
         main.positive_cents(invalid_costs_non_ints)
+
+
+def test_migration_of_old_list_works_and_max_id_is_correct(tmp_path):
+    file = tmp_path / "Old_format.json"
+    file.write_text("""[
+  {
+    "title": "Coffee",
+    "cost_cents": 450,
+    "category": "food",
+    "date": "2026-07-19",
+    "id": 1
+  },
+  {
+    "title": "Coffee",
+    "cost_cents": 450,
+    "category": "food",
+    "date": "2026-07-19",
+    "id": 2
+  }]""")
+    new_tracker = tracker.ExpenseTracker()
+    new_tracker.load(file)
+    assert new_tracker.last_id == 2
+    new_tracker.add("Coffee", 900, "food", datetime.date(2026, 12, 15))
+    assert new_tracker.all_expenses[-1].id == 3

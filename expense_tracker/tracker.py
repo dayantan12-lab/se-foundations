@@ -9,13 +9,15 @@ from models import CorruptFileError, Expense, IdNotFoundError
 class ExpenseTracker:
     def __init__(self) -> None:
         self.all_expenses: list[Expense] = []
+        self.last_id: int = 0
 
     def add(
         self, title: str, cost_cents: int, category: str, date: datetime.date
     ) -> None:
-        # default = 0 so the first expense gets id 1
-        next_id = max((e.id for e in self.all_expenses), default=0) + 1
-        self.all_expenses.append(Expense(title, cost_cents, category, date, next_id))
+        self.last_id += 1
+        self.all_expenses.append(
+            Expense(title, cost_cents, category, date, self.last_id)
+        )
 
     def delete(self, target_id: int) -> None:
         for expense in self.all_expenses:
@@ -31,13 +33,23 @@ class ExpenseTracker:
         for e in list_of_expenses_dict:
             e["date"] = e["date"].isoformat()
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(list_of_expenses_dict, f, indent=2)
+            json_format = {"last_id": self.last_id, "expenses": list_of_expenses_dict}
+            json.dump(json_format, f, indent=2)
 
     def load(self, path: str | Path) -> None:
         try:
             with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
                 new_all_expenses = []
-                for expense_dict in json.load(f):
+                if isinstance(data, dict):
+                    last_id = data["last_id"]
+                    list_of_expenses = data["expenses"]
+                elif isinstance(data, list):
+                    last_id = max((e["id"] for e in data), default=0)
+                    list_of_expenses = data
+                else:
+                    raise CorruptFileError
+                for expense_dict in list_of_expenses:
                     # convert the date text back into datetime.date object since json stores it as str
                     expense_dict["date"] = datetime.date.fromisoformat(
                         expense_dict["date"]
@@ -46,8 +58,10 @@ class ExpenseTracker:
                     new_all_expenses.append(Expense(**expense_dict))
                 # assign self.all_expenses to the loaded list because if loading fails half way, the self.all_expenses isn't left half-filled
                 self.all_expenses = new_all_expenses
+                self.last_id = last_id
         except FileNotFoundError:
             self.all_expenses = []
+            self.last_id = 0
         except json.decoder.JSONDecodeError as err:
             raise CorruptFileError(f"{path} is corrupt") from err
 

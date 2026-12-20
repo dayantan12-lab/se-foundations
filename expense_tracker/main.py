@@ -59,7 +59,6 @@ def main():
         help="Format is YYYY-MM E.g August 2026 is 2026-08",
     )
 
-
     # add a "add" command
     add_subparser = subparsers.add_parser("add", help="Adds an expense to the tracker")
     # add arguments to the add action/subparser
@@ -114,7 +113,6 @@ def main():
         print(err, "fix or delete it!")
         sys.exit(1)
 
-
     # if the command is "list": print each expense on its own line
     if args.action == "list":
         for expense in my_tracker.filter(args.category, args.month):
@@ -133,7 +131,9 @@ def main():
             my_tracker.save(data_file)
             print(f"Deleted Expense: {args.target_id} ")
     elif args.action == "total":
-        print(f"Your total for {args.month} is ${(my_tracker.total(args.month) / 100):.2f}")
+        print(
+            f"Your total for {args.month} is ${(my_tracker.total(args.month) / 100):.2f}"
+        )
 
 
 if __name__ == "__main__":
