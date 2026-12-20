@@ -1,5 +1,7 @@
+import argparse
 import datetime
 
+import main
 import models
 import pytest
 import tracker
@@ -8,7 +10,6 @@ import tracker
 @pytest.fixture
 def my_expense_tracker():
     return tracker.ExpenseTracker()
-
 
 @pytest.fixture
 def filled_tracker(my_expense_tracker):
@@ -134,3 +135,27 @@ def test_loading_corrupt_file_raises_error(tmp_path):
     tracker_1 = tracker.ExpenseTracker()
     with pytest.raises(models.CorruptFileError):
         tracker_1.load(file)
+
+
+@pytest.mark.parametrize("month, expected_month", [("2026-12", "2026-12"), ("2026-7", "2026-07"), ("2026-07", "2026-07")])
+def test_parse_month_with_valid_inputs(month, expected_month):
+    assert main.parse_month(month) == expected_month
+
+@pytest.mark.parametrize("month", ["2026-12-20", "banana", "2026-13", "", "2026-0"])
+def test_parse_month_with_invalid_inputs(month):
+    with pytest.raises(ValueError):
+        main.parse_month(month) 
+
+def test_positive_cents():
+    assert main.positive_cents("500") == 500
+    assert main.positive_cents("1") == 1
+
+@pytest.mark.parametrize("invalid_costs_ints", ["0", "-5"])
+def test_negative_and_zero_inputs(invalid_costs_ints):
+    with pytest.raises(argparse.ArgumentTypeError):
+        main.positive_cents(invalid_costs_ints)
+
+@pytest.mark.parametrize("invalid_costs_non_ints", ["banana", "3.50"])
+def test_with_non_int_strings(invalid_costs_non_ints):
+    with pytest.raises(ValueError):
+        main.positive_cents(invalid_costs_non_ints)
