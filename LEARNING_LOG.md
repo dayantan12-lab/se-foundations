@@ -230,3 +230,61 @@ Rules:
 - Only the line that should raise goes **inside** `with pytest.raises(...)`.
 - **Test each promise where it lives** (lowercasing is `normalise_category`'s job, not the tracker's).
 - Bugs hide at boundaries (empty, one, first, last), e.g. my Day 6 `max()` crash on an empty list.
+
+## Sun 20 Dec — Day 10 (debugging) part 1 
+
+### Testing (pytest)
+- **Arrange → Act → Assert**: set up, do ONE thing, check the result. Fixtures are the "Arrange" pytest does for you.
+- **Test promises, not functions**: a round trip (save + load together) is one promise; "missing file" and "corrupt file" are promises of load alone.
+- **`tmp_path`**: built-in fixture → a fresh, empty, real folder in the OS temp dir for each test.
+  - `tmp_path / "x.json"` is just an **address** (Path object); the file only exists once something writes to it.
+  - Why not my own fixed path: leftovers from earlier runs, cleanup, test-order dependence, risk of overwriting real data. Tests must be **independent and repeatable**.
+- **Can this test fail?** Temporarily break the code or the input → expect red (e.g. `DID NOT RAISE`). Breaking code on purpose to check tests = mutation testing.
+- **Boundary value testing**: test both sides of the line ("0" rejected, "1" accepted) → catches off-by-one bugs.
+- **Separate tests for separate promises/exceptions** (ArgumentTypeError vs ValueError) instead of `pytest.raises((A, B))`: more precise.
+- **Brittle tests**: asserting internal details (`last_id`) breaks on harmless refactors and can miss real bugs. Assert what callers can see (expense ids, return values).
+- **Regression**: a change that breaks something that used to work. My `add()` change made every add after a restart start at id 1 → only an "add after save/load" test caught it.
+- `("banana")` is just a string; a 1-item tuple needs a comma: `("banana",)`.
+
+### Python
+- Multi-line strings need **triple quotes** `"""..."""`; they also let you mix `'` and `"` (handy for JSON).
+- **Generators are lazy**: `(x for x in ...)` is a recipe, not values. `[(... for ...)]` = a list holding one generator. Use `[x for x in ...]` or `list(...)`; `max(x for x in ...)` consumes it directly.
+- **`strptime` parses** text → datetime object (validates for free); **`strftime` formats** object → text (`%m` always 2 digits → "2026-7" becomes "2026-07").
+- **Dates: text vs object**: the CLI only gives strings → `type=date.fromisoformat` turns "2026-12-06" into a date object. `date(2026, 12, 6)` and `date.fromisoformat("2026-12-06")` are two constructors for the same thing. `print(d)` → `2026-12-06` (str), REPL → `datetime.date(2026, 12, 6)` (repr). "Text at the edges, objects inside."
+- **File cursor**: reading moves an invisible position forward; `json.load(f)` reads to the end, so a second call finds nothing → JSONDecodeError. Read once into a variable (`f.seek(0)` rewinds).
+- **`if __name__ == "__main__":` + `main()`**: without the guard, `import main` ran argparse on pytest's `sys.argv` → "arguments are required" + SystemExit. Wrap the actions in `main()`: no accidental globals, callable from tests, needed for packaging.
+- Instance attribute (`self.x` in `__init__`, one per object) vs class attribute (shared by all objects).
+
+### Design
+- **Permanent ids**: "max existing id + 1" has no memory → deleted ids come back. Fix: a counter `last_id` (only the max was ever used, so one int instead of a list of all ids).
+- **Persist state with the data**: chose ONE file `{"last_id": N, "expenses": [...]}` over a second file (two files can get out of sync) or recomputing (breaks after restart). Things that must stay in sync belong in one place.
+- **Backwards compatibility / data migration**: old files are a bare list → `isinstance(data, list)` branch, `last_id = max id`. Test it with a hand-written old file, because no other test ever runs that path. Always back up real data before migrating.
+- **DRY**: branch only on what differs (where expenses/last_id come from); share the conversion loop.
+- **All-or-nothing updates**: build into local variables, assign `self.all_expenses` and `self.last_id` together at the end (databases: transactions).
+- **`open(..., "w")` empties the file immediately**: prepare all the data before opening (pro version: write a temp file, then rename = atomic write).
+- If/elif on input you don't control needs an `else` for "anything else".
+
+### Debugging (VS Code)
+- **Breakpoint**: pauses BEFORE that line runs; **F10 Step Over** runs one line; **F11 Step Into** goes inside a call; **F5 Continue**.
+- **Conditional breakpoint** (right-click → Edit Breakpoint → `title == "Pizza"`): pause only on the interesting call.
+- **Variables panel**: see all state; **Debug Console**: evaluate expressions while paused (no print needed).
+- Testing panel → right-click a test → **Debug Test**.
+- Read a traceback from the bottom: `list indices must be integers or slices, not str` = I used a str key on a list.
+
+### Tools
+- **ruff vs Pylance vs pytest**: different tools, different verdicts (style / imports & types / behaviour). Hover to see which tool is complaining.
+- Ruff I001 flip-flop: first-party vs third-party grouping depends on where ruff runs → fix with `ruff.toml` at the repo root: `src = [".", "expense_tracker"]`.
+- `ruff format` / `--fix` from the repo root changes EVERY folder → check `git diff --stat` before committing.
+
+### Git
+- One idea per commit (formatting of old exercises separate from the id fix).
+- `git add -A` stages the whole repo, even from a subfolder.
+- Check the branch (`git status`, first line) before committing; on teams `main` is protected → branch + PR (Day 12).
+- A fast-forward merge just moves the label, so committing on main vs on the branch and merging gives the same history.
+
+### DSA: Contains Duplicate II (sliding window)
+- Hash map of last-seen index: O(n) time, O(n) space (update the index even when it's too far, so later repeats are still checked).
+- Sliding-window set: keep only the last k values → check → add → remove `nums[i - k]` (sets remove by value; the list gives the value). O(n) time, O(k) space.
+- From map to set: old entries can never matter again → evict them → whatever's left is automatically within k → the index is pointless → dict without values = set.
+- Don't rebuild the window each step (O(n·k)); update it (+1 in, −1 out).
+- Interviews: clarify → say the brute force + Big-O → optimise out loud → code → trace an edge case → analyse trade-offs. OAs are auto-graded with hidden edge cases (duplicates near the start, k ≥ len).
