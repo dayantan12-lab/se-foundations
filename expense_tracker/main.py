@@ -8,6 +8,8 @@ from pathlib import Path
 import models
 import tracker
 
+logger = logging.getLogger(__name__)
+
 
 # add a parse_month function to check for valid month input
 def parse_month(month: str) -> str:
@@ -35,9 +37,12 @@ def normalise_category(category: str) -> str:
 # --- rules ---
 # create the main parser
 def main():
-    
-    logging.basicConfig(level=logging.INFO, filename= Path(__file__).parent / "main.log", format="%(asctime)s %(levelname)s %(name)s: %(message)s") 
-    logger = logging.getLogger(__name__)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        filename=Path(__file__).parent / "main.log",
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
     parser = argparse.ArgumentParser(
         description="CLI expense tracker where you can see all expenses, add new expenses, delete existing expenses and see the total expenses in a month"
     )
