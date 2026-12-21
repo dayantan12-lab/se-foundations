@@ -9,3 +9,6 @@ day5_io/*.json
 
 # Day 6: Json files for project 1
 expense_tracker/*.json
+
+# Day 11: Logging files for expense_tracker
+*.log

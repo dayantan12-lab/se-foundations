@@ -1,9 +1,12 @@
 import datetime
 import json
+import logging
 from dataclasses import asdict
 from pathlib import Path
 
 from models import CorruptFileError, Expense, IdNotFoundError
+
+logger = logging.getLogger(__name__)
 
 
 class ExpenseTracker:
@@ -18,6 +21,7 @@ class ExpenseTracker:
         self.all_expenses.append(
             Expense(title, cost_cents, category, date, self.last_id)
         )
+        logger.debug("%s, %s added", self.all_expenses[-1].title, self.all_expenses[-1].title)
 
     def delete(self, target_id: int) -> None:
         for expense in self.all_expenses:
@@ -35,6 +39,7 @@ class ExpenseTracker:
         with open(path, "w", encoding="utf-8") as f:
             json_format = {"last_id": self.last_id, "expenses": list_of_expenses_dict}
             json.dump(json_format, f, indent=2)
+        logger.info("%s saved successfully", path)
 
     def load(self, path: str | Path) -> None:
         try:
@@ -48,7 +53,7 @@ class ExpenseTracker:
                     last_id = max((e["id"] for e in data), default=0)
                     list_of_expenses = data
                 else:
-                    raise CorruptFileError
+                    raise CorruptFileError(f"{path} is corrupt")
                 for expense_dict in list_of_expenses:
                     # convert the date text back into datetime.date object since json stores it as str
                     expense_dict["date"] = datetime.date.fromisoformat(
@@ -59,7 +64,9 @@ class ExpenseTracker:
                 # assign self.all_expenses to the loaded list because if loading fails half way, the self.all_expenses isn't left half-filled
                 self.all_expenses = new_all_expenses
                 self.last_id = last_id
+                logger.info("%s expenses loaded", len(self.all_expenses))
         except FileNotFoundError:
+            logger.warning("%s is missing!", path)
             self.all_expenses = []
             self.last_id = 0
         except json.decoder.JSONDecodeError as err:

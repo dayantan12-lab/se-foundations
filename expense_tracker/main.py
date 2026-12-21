@@ -1,6 +1,7 @@
 # imports: argparse, Path, and your ExpenseTracker
 import argparse
 import datetime
+import logging
 import sys
 from pathlib import Path
 
@@ -34,6 +35,9 @@ def normalise_category(category: str) -> str:
 # --- rules ---
 # create the main parser
 def main():
+    
+    logging.basicConfig(level=logging.INFO, filename= Path(__file__).parent / "main.log", format="%(asctime)s %(levelname)s %(name)s: %(message)s") 
+    logger = logging.getLogger(__name__)
     parser = argparse.ArgumentParser(
         description="CLI expense tracker where you can see all expenses, add new expenses, delete existing expenses and see the total expenses in a month"
     )
@@ -110,6 +114,7 @@ def main():
     try:
         my_tracker.load(data_file)
     except models.CorruptFileError as err:
+        logger.exception("Could not load %s", data_file)
         print(err, "fix or delete it!")
         sys.exit(1)
 
