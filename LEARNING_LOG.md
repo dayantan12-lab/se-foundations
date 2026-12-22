@@ -288,3 +288,5 @@ Rules:
 - From map to set: old entries can never matter again → evict them → whatever's left is automatically within k → the index is pointless → dict without values = set.
 - Don't rebuild the window each step (O(n·k)); update it (+1 in, −1 out).
 - Interviews: clarify → say the brute force + Big-O → optimise out loud → code → trace an edge case → analyse trade-offs. OAs are auto-graded with hidden edge cases (duplicates near the start, k ≥ len).
+
+hello testing merge conflict main.py part!!!
