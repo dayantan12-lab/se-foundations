@@ -22,7 +22,7 @@ class ExpenseTracker:
             Expense(title, cost_cents, category, date, self.last_id)
         )
         logger.debug(
-            "%s, %s added", self.all_expenses[-1].title, self.all_expenses[-1].title
+            "%s, %s added", self.all_expenses[-1].title, self.all_expenses[-1].id
         )
 
     def delete(self, target_id: int) -> None:
