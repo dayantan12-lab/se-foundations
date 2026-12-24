@@ -1,0 +1,11 @@
+{
+  "last_id": 1,
+  "expenses": [
+    {
+      "title": "Coffee",
+      "cost_cents": 450,
+      "category": "food",
+      "date": "2026-07-19",
+      "id": 1
+    }]
+}

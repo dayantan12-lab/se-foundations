@@ -290,3 +290,25 @@ Rules:
 - Interviews: clarify → say the brute force + Big-O → optimise out loud → code → trace an edge case → analyse trade-offs. OAs are auto-graded with hidden edge cases (duplicates near the start, k ≥ len).
 
 hello testing merge conflict main.py part!!!
+
+## Tue 22 Dec: Day 12 (Git workflow)
+
+- Learnt how to manage merge conflicts
+- Solidified Git pull requests: how to make them and how to use them
+- What surprised me: what git merge --abort does; exits the paused merge 
+
+## Wed 23 Dec: Day 13 (How the web works)
+
+### What I did
+- Used `curl.exe -i` and `-v` to read a raw request and response.
+- Triggered a 404 on purpose and sent a JSON POST to httpbin.
+- Found an XHR request in the DevTools Network tab.
+- Saved an API response with `-o user.json` and read it with `json.load`.
+- 10-min rebuild: `parse_month`, right first time.
+
+### What I learnt
+- URL → page: DNS → TCP → TLS → HTTP request → response.
+- 4xx = the request was wrong; 5xx = the server broke.
+- HTTP is stateless; cookies are how a server recognises me.
+- 304 = nothing changed, so the browser uses its saved copy.
+- `json.load` reads a file; `json.loads` reads a string.
