@@ -1,8 +1,22 @@
 import requests
+import os
+from dotenv import load_dotenv
+import sys
+
+load_dotenv()
 
 username = input("Please input username: ")
-def get_user_data(username):
+def get_default_user():
+    default_user = os.getenv("DEFAULT_USER")
+    if default_user is None:
+        print("Look at .env.example and write your own .env file!")
+        sys.exit(1)
+    return default_user
 
+if username == "":
+    username = get_default_user()
+
+def get_user_data(username):
     try:
         r = requests.get(f"https://api.github.com/users/{username}", timeout=5)
         r.raise_for_status()
@@ -25,7 +39,7 @@ def get_user_data(username):
             email = data["email"]
         print(f"Email: {email} , Number of public repos: {data["public_repos"]}, Account created at: {data["created_at"]}")
 
-# get_user_data(username)
+get_user_data(username)
 
 def five_recent_repos(username):
     payload = {"type": "all" , "sort":"updated", "direction": "desc" , "per_page": 5 }
@@ -56,3 +70,8 @@ def five_recent_repos(username):
                 print(f"Title of repo: {name}, Description: {description}, Last updated: {latest_update}")
 
 five_recent_repos(username)
+
+
+# r = requests.get("https://api.github.com/users/dayantan12-lab", timeout=5)
+# print(r.headers)
+
