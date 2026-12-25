@@ -312,3 +312,28 @@ hello testing merge conflict main.py part!!!
 - HTTP is stateless; cookies are how a server recognises me.
 - 304 = nothing changed, so the browser uses its saved copy.
 - `json.load` reads a file; `json.loads` reads a string.
+
+## Day 14 - Thu 24 Dec 2026: Calling APIs with requests
+
+### Habit to watch: using variables from outside a function
+- I've done this three times: `books` (Day 4), `thub` (Day 5) and `username` (today).
+- Why it's a problem: the function only works if a variable with that exact
+  name exists outside it, so it's hard to reuse or test.
+- Fix: pass the value in, e.g. `def get_user_data(username):`.
+- Quick check: does every variable in my function come from its parameters,
+  from `self`, or from inside the function? (Imports and constants are fine.)
+
+### Testing "no internet" without unplugging anything
+- Change the host to one ending in `.invalid`, e.g. `https://api.github.invalid`.
+- `.invalid` is reserved so it never exists, so my computer can't find a server.
+- It raises `requests.exceptions.ConnectionError`, the same error as having
+  no internet, so it tests the same `except` block.
+- Python has its own built-in `ConnectionError`, which is a different class,
+  so use the full `requests.exceptions` name.
+
+### Did the server reply?
+- Yes: I get a status code, even for a 404 or 500. Check it, or use `raise_for_status()`.
+- No (timeout, no connection): I get an exception and there's no `r`. Use `try/except`.
+
+### Still fuzzy on
+- (your words)
