@@ -8,7 +8,7 @@ load_dotenv()
 username = input("Please input username: ")
 def get_default_user():
     default_user = os.getenv("DEFAULT_USER")
-    if default_user is None:
+    if not default_user:
         print("Look at .env.example and write your own .env file!")
         sys.exit(1)
     return default_user
