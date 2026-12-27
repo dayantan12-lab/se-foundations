@@ -21,7 +21,7 @@ def send_request(method: str, url: str, timeout: int = 3, **kwargs):
 
 
 def get_user_data(username):
-    data = send_request("GET", f"https://api.github.com/users/{username}", timeout=5)
+    data = send_request("GET", f"https://api.github.com/users/{username}")
     if data["email"] is None:
         email = "Email is not public"
     else:
@@ -35,7 +35,6 @@ def five_recent_repos(username: str):
     data = send_request(
         "GET",
         f"https://api.github.com/users/{username}/repos",
-        timeout=5,
         params=payload,
     )
     recent_repos = []
@@ -58,7 +57,7 @@ def five_recent_repos(username: str):
 
 def top_languages_used(username: str) -> dict:
     data = send_request(
-        "GET", f"https://api.github.com/users/{username}/repos", timeout=5, params={"per_page": 100}
+        "GET", f"https://api.github.com/users/{username}/repos", params={"per_page": 100}
     )
     language_count = {}
     for repo in data:
