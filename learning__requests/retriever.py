@@ -14,9 +14,8 @@ def send_request(method: str, url: str, timeout: int = 3, **kwargs):
         elif status == 403:
             raise models.MaxRequestError
         else:
-            raise
+            raise  
 
-print(send_request("GET", "https://api.github.com/users/does-not-exist-91238"))
 
 # data = send_request("GET", url, timeout= 3)
 
@@ -31,9 +30,6 @@ def get_user_data(username):
     # main.py will use these values to print out a message
 
 
-# print(get_user_data("dayantan12-lab"))
-
-
 def five_recent_repos(username: str):
     payload = {"type": "all", "sort": "updated", "direction": "desc", "per_page": 5}
     data = send_request(
@@ -42,11 +38,8 @@ def five_recent_repos(username: str):
         timeout=5,
         params=payload,
     )
-    if len(data) == 0:
-        return 0  # will get main.py to interpret this to display "This user has zero public repos"
-    else:
-        recent_repos = []
-        for repo in data:
+    recent_repos = []
+    for repo in data:
             name = repo["name"]
             description = repo["description"]
             if description is None:
@@ -62,21 +55,28 @@ def five_recent_repos(username: str):
     return recent_repos
 
 
-# print(five_recent_repos("dayantan12-lab"))
-
 
 def top_languages_used(username: str) -> dict:
     data = send_request(
-        "GET", f"https://api.github.com/users/{username}/repos", timeout=5
+        "GET", f"https://api.github.com/users/{username}/repos", timeout=5, params={"per_page": 100}
     )
     language_count = {}
     for repo in data:
-        if repo["language"] not in language_count:
-            language_count[repo["language"]] = 1
+        language = repo["language"] 
+        if language is None:
+            language = "Unknown"
+        if language not in language_count:
+            language_count[language] = 1
         else:
-            language_count[repo["language"]] += 1
+            language_count[language] += 1 
+
+
+
+
     return language_count
 
 
-# print(top_languages_used("octobox"))
+if __name__ == "__main__":
+    print(top_languages_used("dayantan12-lab"))
+
 
