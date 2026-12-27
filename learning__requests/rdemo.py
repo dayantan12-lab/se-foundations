@@ -1,6 +1,5 @@
 import requests
-from pathlib import Path 
-
+from pathlib import Path
 
 
 # payload = {'page': 2, 'count': 25}
@@ -16,5 +15,4 @@ r = requests.get("https://api.github.com/users/no-such-user-98765xyz", timeout=5
 print(r.status_code)
 print(r.json())
 
-# print(r.headers) # response headers 
-
+# print(r.headers) # response headers

@@ -336,4 +336,38 @@ hello testing merge conflict main.py part!!!
 - No (timeout, no connection): I get an exception and there's no `r`. Use `try/except`.
 
 ### Still fuzzy on
-- (your words)
+- nil
+
+## Day 15 - Fri 25 Dec 2026: Christmas! .env
+
+### Why .env exists
+- Secrets (tokens, API keys) and settings go in `.env`, which Git ignores, so they never end up on GitHub.
+- `.env.example` is committed with fake values, so others know what to fill in.
+- `load_dotenv()` loads the file into environment variables, and `os.getenv("NAME")` reads one.
+- If a variable is already set for real (e.g. in PowerShell or on a server), it wins over `.env`.
+
+### Checking that Git ignores it
+- `git check-ignore -v .env` shows which rule ignores it. No output means it isn't ignored.
+- A rule matches the whole name, so `.env` doesn't ignore `.env.example`.
+
+### When a value is missing
+- Don't use a made-up default like `"no token"`: it looks like real data and hides the real problem.
+- If the program can't work without it, stop with a clear message using `sys.exit()`.
+- Bug I hit: `DEFAULT_USER=` left blank gives `""`, not `None`, so `is None` missed it.
+
+### params vs headers vs body
+- `params=` goes in the URL: what I want (e.g. page 2).
+- `headers=` travels beside the URL: information about the request (e.g. who I am).
+- `json=` goes in the body: the data I'm sending.
+
+### Which step failed?
+DNS → TCP → TLS → request → response → render
+- "Connection refused" (TCP): the computer was found, but no program is listening on that port.
+- "Certificate has expired" (TLS): the request was never sent, so a token in it stays safe.
+
+### Git
+- Delete a branch on GitHub: `git push origin --delete branch_name` (no `origin/` in front of the name).
+
+### Still fuzzy on
+- POST vs PUT: when to use each in real life, and how to put data in the body.
+- Why a request can get stuck without a timeout.
