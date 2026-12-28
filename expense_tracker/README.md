@@ -53,7 +53,7 @@ python main.py list --month 2026-12
 2, 2026-07-19, food, Coffee, $4.50
 3, 2026-07-19, food, Coffee, $5.50
 4, 2026-12-17, health, Gym, $55.00
-5, 2026-08-20, health, Adderall, $500.00
+5, 2026-08-20, health, Medicine, $500.00
 6, 2026-07-25, others, PC Monitor, $500.00
 7, 2026-11-05, fun, Computer, $1000.00
 8, 2026-12-18, food, BACON SUB, $6.90
