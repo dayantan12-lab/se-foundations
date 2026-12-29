@@ -77,5 +77,5 @@ def top_languages_used(username: str) -> dict:
 
 if __name__ == "__main__":
     print(top_languages_used("dayantan12-lab"))
-
+    
 
